@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B1A30">
+  <meta name="description" content="SmartPark — Espace client pour gérer votre profil, votre QR Code et vos mouvements de parking.">
+  <title>SmartPark | Espace client</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="SmartPark — Espace client">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" role="presentation"><path d="M7 25V7h10.2a7 7 0 0 1 0 14H12v4H7Zm5-9h5.1a2 2 0 1 0 0-4H12v4Z" fill="currentColor"/><path d="M21.5 22.5 25 26" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-copy"><strong>SmartPark</strong><small>Stationnement intelligent</small></span>
+    </a>
+    <span class="header-label"><span class="header-dot"></span> ESPACE CLIENT</span>
+  </header>
+
+  <main id="top" class="container">
+    <section class="welcome" aria-labelledby="welcomeTitle">
+      <div class="welcome-copy">
+        <p class="eyebrow">VOTRE PARKING, EN TOUTE SIMPLICITÉ</p>
+        <h1 id="welcomeTitle">Bienvenue sur SmartPark</h1>
+        <p class="welcome-text">Enregistrez vos informations et gérez vos entrées et sorties avec votre QR Code personnel.</p>
+      </div>
+      <div class="welcome-art" aria-hidden="true">
+        <span class="art-orbit art-orbit-one"></span>
+        <span class="art-orbit art-orbit-two"></span>
+        <span class="art-pin">
+          <svg viewBox="0 0 48 48"><path d="M24 5.5c-8 0-14.5 6.3-14.5 14.1 0 10.5 14.5 23 14.5 23s14.5-12.5 14.5-23C38.5 11.8 32 5.5 24 5.5Z"/><path d="M20 29V15h6.5a5 5 0 0 1 0 10H20"/></svg>
+        </span>
+      </div>
+    </section>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <section class="content-grid" aria-label="Profil client et identifiant personnel">
+      <article class="card profile-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">VOTRE PROFIL</p>
+            <h2>Mes informations</h2>
+          </div>
+          <span class="heading-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+          </span>
+        </div>
+
+        <div id="profileSuccess" class="success-banner" role="status" hidden>
+          <span class="success-check" aria-hidden="true">✓</span>
+          <span>Vos informations ont été enregistrées avec succès.</span>
+          <button id="editProfile" class="edit-button" type="button"
+                  aria-label="Modifier mes informations" title="Modifier mes informations" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.5-.8 4.3 4.3-.8L19.7 7.8a2.7 2.7 0 0 0-3.8-3.8L4 16.5Z"/><path d="m14.5 5.5 4 4"/></svg>
+          </button>
+        </div>
+
+        <form id="profileForm" novalidate>
+          <div class="form-field">
+            <label for="fullName">Nom complet</label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name"
+                   value="EL HASSAN OUARARA" placeholder="Ex. : Amine El Mansouri" maxlength="80" required>
+          </div>
+
+          <div class="form-field">
+            <label for="phone">Numéro de téléphone</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel"
+                   value="0623335040" placeholder="Ex. : 06 12 34 56 78" maxlength="24" required>
+          </div>
+
+          <div class="form-field">
+            <label for="vehicleType">Type de véhicule</label>
+            <div class="select-wrap">
+              <select id="vehicleType" name="vehicleType" required>
+                <option value="">Sélectionnez votre véhicule</option>
+                <option value="Voiture" selected>Voiture</option>
+                <option value="Moto">Moto</option>
+                <option value="Utilitaire">Utilitaire</option>
+                <option value="Autre">Autre</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="vehiclePlate">Matricule du véhicule</label>
+            <input id="vehiclePlate" name="vehiclePlate" type="text" autocomplete="off"
+                   value="" placeholder="Ex. : 12345-A-6" maxlength="20" required>
+            <small class="field-hint">Saisissez le matricule exactement comme il apparaît sur votre plaque.</small>
+          </div>
+
+          <button id="saveProfile" class="button button-primary button-full" type="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12l3 3v13H4V4h1Z"/><path d="M8 4v6h8V4M8 20v-7h8v7"/></svg>
+            Enregistrer mes informations
+          </button>
+        </form>
+
+        <p class="privacy-note">Les informations saisies sont utilisées pour générer votre QR Code. Vous pouvez les modifier à tout moment.</p>
+      </article>
+
+      <article class="card qr-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">VOTRE IDENTIFIANT</p>
+            <h2>Mon QR Code</h2>
+          </div>
+          <span class="qr-heading-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z"/><path d="M14 14h3v3h-3zM19 14h2M19 17v4M14 20h3"/></svg>
+          </span>
+        </div>
+
+        <p class="qr-footnote qr-instruction">Présentez ce code au lecteur à l'entrée ou à la sortie du parking.</p>
+
+        <div class="qr-content">
+          <div class="qr-frame">
+            <div id="qrcode" class="qr-code" aria-label="Votre QR Code">
+              <div class="qr-placeholder">
+                <span aria-hidden="true">▦</span>
+                <small>Votre QR Code apparaîtra ici</small>
+              </div>
+            </div>
+          </div>
+          <div class="profile-summary" id="profileSummary" aria-live="polite">
+            <h3>EL HASSAN OUARARA</h3>
+            <p><strong>Téléphone :</strong> 0623335040</p>
+            <p><strong>Véhicule :</strong> Voiture</p>
+            <p><strong>Matricule :</strong> À renseigner</p>
+            <p><strong>Identifiant :</strong> SP-0e2566ee-c3a</p>
+          </div>
+        </div>
+
+        <button id="downloadQr" class="button button-download button-full" type="button" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>
+          Télécharger mon QR Code
+        </button>
+        <p class="qr-security-note"><span class="security-dot"></span> QR Code personnel lié à votre identifiant SmartPark.</p>
+      </article>
+    </section>
+
+    <section class="card movement-card" aria-labelledby="movementTitle">
+      <div class="movement-top">
+        <div>
+          <p class="eyebrow">SUIVI DU VÉHICULE</p>
+          <h2 id="movementTitle">Mes mouvements</h2>
+          <p class="section-description">Enregistrez votre arrivée ou votre départ du parking.</p>
+        </div>
+        <div id="statusBadge" class="status-badge status-unknown">Non enregistré</div>
+      </div>
+
+      <div class="movement-actions">
+        <button id="entryButton" class="button button-entry" type="button" disabled>
+          <span class="action-icon" aria-hidden="true">↘</span>
+          <span><strong>Enregistrer mon entrée</strong><small>Je suis arrivé au parking</small></span>
+        </button>
+        <button id="exitButton" class="button button-exit" type="button" disabled>
+          <span class="action-icon" aria-hidden="true">↗</span>
+          <span><strong>Enregistrer ma sortie</strong><small>Je quitte le parking</small></span>
+        </button>
+      </div>
+
+      <div class="last-movement">
+        <span class="last-icon" aria-hidden="true">◷</span>
+        <div>
+          <strong>Dernier mouvement</strong>
+          <p id="lastMovement">Aucun mouvement enregistré</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span class="footer-brand">SmartPark</span>
+      <span>SmartPark · Espace personnel du client</span>
+    </footer>
+  </main>
+</body>
+</html>
