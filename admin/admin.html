@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartPark - Dashboard Admin</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="admin.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+
+  <!-- ================= SIDEBAR FIXE ================= -->
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <div class="logo">
+         <img src="park.jpg" alt="">
+        <span>SmartPark</span>
+      </div>
+
+      <ul class="menu">
+        <li><a href="#dashboard-top" class="nav-link active"><i class="fa-solid fa-table-columns"></i> Dashboard</a></li>
+        <li><a href="#control-section" class="nav-link"><i class="fa-solid fa-qrcode"></i> Entrée & Sortie</a></li>
+        <li><a href="#plan-section" class="nav-link"><i class="fa-solid fa-map"></i> Plan Visuel</a></li>
+        <li><a href="#voitures-section" class="nav-link"><i class="fa-solid fa-car-side"></i> Journal Voitures</a></li>
+        <li><a href="#charts-section" class="nav-link"><i class="fa-solid fa-chart-line"></i> Statistiques</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <span class="live-dot"></span>
+      <span>Système Live Actif</span>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN WRAPPER ================= -->
+  <div class="main-wrapper" id="dashboard-top">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+        <h1>Tableau de Bord Admin</h1>
+      </div>
+
+      <div class="topbar-right">
+        <div class="clock-badge">
+          <i class="fa-regular fa-clock"></i>
+          <span id="liveClock">--:--:--</span>
+        </div>
+        <button class="btn-primary" onclick="allerNouvelleEntree()">
+          <i class="fa-solid fa-plus"></i> Nouvelle Entrée
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <!-- KPI CARDS -->
+      <section class="cards-grid">
+        <div class="card">
+          <div class="card-title">Total Places (<span id="totalSpotsLabel">20</span>)</div>
+          <div class="card-body">
+            <div class="card-icon green-bg"><i class="fa-solid fa-square-parking"></i></div>
+            <div>
+              <div class="card-value"><span id="nonPleinCount">17</span> Libres</div>
+              <div class="card-sub">
+                <span class="badge-plein" id="pleinCount">3 Plein</span> •
+                <span class="badge-libre" id="libreSub">17 Non Plein</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Total Voitures / Jour</div>
+          <div class="card-body">
+            <div class="card-icon blue-bg"><i class="fa-solid fa-car"></i></div>
+            <div>
+              <div class="card-value" id="voituresJourCount">3</div>
+              <div class="card-sub">Entrées aujourd'hui</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Taux d'Occupation</div>
+          <div class="card-body">
+            <div class="card-icon navy-bg"><i class="fa-solid fa-chart-pie"></i></div>
+            <div>
+              <div class="card-value" id="occupancyPercent">15%</div>
+              <div class="card-sub">Capacité utilisée</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Revenu du Jour</div>
+          <div class="card-body">
+            <div class="card-icon emerald-bg"><i class="fa-solid fa-coins"></i></div>
+            <div>
+              <div class="card-value"><span id="revenueCount">0</span> DH</div>
+              <div class="card-sub">Tarif : 5 DH / heure</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ENTRÉE & SORTIE -->
+      <section class="control-grid page-section" id="control-section">
+        <!-- Entrée -->
+        <div class="box">
+          <div class="box-header">
+            <h3><i class="fa-solid fa-id-card"></i>  Entrée : Scan QR Client</h3>
+            <button type="button" class="btn-secondary" id="toggleEntryCamBtn" onclick="toggleEntryCamera()">
+              <i class="fa-solid fa-camera"></i> Caméra
+            </button>
+          </div>
+
+          <div class="demo-bar">
+            <span>Tester un scan :</span>
+            <button type="button" class="chip-btn" onclick="simulerScanClient('Nom:Youssef Alami | Tel:0661234567 | Matricule:34910-B-26 | Type:Voiture')">Client 1</button>
+            <button type="button" class="chip-btn" onclick="simulerScanClient('Nom:Salma Bennani | Tel:0670981122 | Matricule:78214-A-1 | Type:Voiture')">Client 2</button>
+          </div>
+
+          <form class="scan-controls" onsubmit="lireQrClientManuel(event)">
+            <input type="text" id="clientQrInput" placeholder="Coller QR client ou cliquer sur Client 1...">
+            <button type="submit" class="btn-secondary"><i class="fa-solid fa-arrow-down"></i> Charger</button>
+          </form>
+
+          <div id="entry-qr-reader" class="qr-reader-box"></div>
+          <div class="client-card" id="scannedClientCard" style="display: none;"></div>
+
+          <form class="entry-form" onsubmit="ajouterVoiture(event)">
+            <input type="text" id="driverNameInput" placeholder="Nom du conducteur (optionnel)">
+            <input type="text" id="driverPhoneInput" placeholder="Téléphone (optionnel)">
+            <input type="text" id="plateInput" placeholder="Matricule (ex: 12345-A-1) *" required>
+            <input type="text" id="spotInput" placeholder="Place (ex: A-05) *" required>
+            <select id="typeInput">
+              <option value="Voiture">Voiture</option>
+              <option value="Moto">Moto</option>
+              <option value="Camionnette">Camionnette</option>
+            </select>
+            <button type="submit" class="btn-primary full-btn">
+              <i class="fa-solid fa-ticket"></i> Valider Entrée & Générer Ticket
+            </button>
+          </form>
+        </div>
+
+        <!-- Sortie -->
+        <div class="box">
+          <div class="box-header">
+            <h3><i class="fa-solid fa-right-from-bracket"></i>  Sortie : Scan Ticket</h3>
+            <button type="button" class="btn-secondary" id="toggleExitCamBtn" onclick="toggleExitCamera()">
+              <i class="fa-solid fa-camera"></i> Caméra
+            </button>
+          </div>
+
+          <form class="scan-controls" onsubmit="chercherTicketSortie(event)">
+            <input type="text" id="scanInput" placeholder="Ticket ID (ex: TCK-101) ou Matricule">
+            <button type="submit" class="btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Vérifier</button>
+          </form>
+
+          <div id="exit-qr-reader" class="qr-reader-box"></div>
+
+          <div class="exit-preview" id="exitPreviewBox">
+            <div class="exit-preview-empty">
+              Scannez le ticket du client à la sortie pour calculer le montant et libérer la place.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLAN VISUEL -->
+      <section class="box page-section" id="plan-section">
+        <div class="box-header">
+          <h3><i class="fa-solid fa-th"></i> Plan Visuel des Places (Cliquez sur une place libre)</h3>
+          <div class="legend">
+            <span><i class="dot dot-libre"></i> Non Plein (Libre)</span>
+            <span><i class="dot dot-plein"></i> Plein (Occupée)</span>
+          </div>
+        </div>
+        <div class="places-grid" id="placesGrid"></div>
+      </section>
+
+      <!-- JOURNAL VOITURES -->
+      <section class="box page-section" id="voitures-section">
+        <div class="box-header">
+          <h3><i class="fa-solid fa-car"></i> Journal des Véhicules</h3>
+          <input type="text" class="search-input" id="tableFilterInput" placeholder="Filtrer nom, matricule, ticket..." oninput="afficherDashboard()">
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Ticket ID</th>
+                <th>Conducteur</th>
+                <th>Matricule</th>
+                <th>Type</th>
+                <th>Place</th>
+                <th>Heure d'Entrée</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="voituresTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- STATISTIQUES -->
+      <section class="charts-grid page-section" id="charts-section">
+        <div class="box">
+          <h3>Total Voitures (Jan - Jun)</h3>
+          <canvas id="voituresChart" height="100"></canvas>
+        </div>
+        <div class="box">
+          <h3>État des Places (Plein vs Non Plein)</h3>
+          <canvas id="placesChart"></canvas>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toastBox">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMsg">Action effectuée</span>
+  </div>
+
+  <!-- MODAL TICKET IMPRIMABLE -->
+  <div class="modal" id="qrModal" onclick="fermerModal(event)">
+    <div class="ticket-card">
+      <div class="ticket-header-logo">
+        <svg viewBox="0 0 120 120" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 12 C37 12 20 29 20 51 C20 77 60 108 60 108 C60 108 100 77 100 51 C100 29 83 12 60 12 Z" fill="#14366e"/>
+          <circle cx="60" cy="50" r="27" fill="#ffffff"/>
+          <text x="60" y="55" text-anchor="middle" font-family="Segoe UI, Arial" font-weight="900" font-size="30" fill="#14366e">P</text>
+          <rect x="38" y="61" width="44" height="14" rx="5" fill="#14366e"/>
+        </svg>
+        <h3>SMARTPARK TICKET</h3>
+      </div>
+      <p class="ticket-sub">Ticket d'Entrée Parking</p>
+      <img id="qrImage" src="" alt="QR Code Ticket">
+      <div class="ticket-details" id="ticketDetailsBox"></div>
+      <div class="ticket-actions">
+        <button class="btn-print" onclick="window.print()"><i class="fa-solid fa-print"></i> Imprimer</button>
+        <button class="btn-close" onclick="document.getElementById('qrModal').style.display='none'">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
