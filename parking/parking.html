@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartPark Agadir — Mobilité &amp; Stationnement Intelligent</title>
+  <meta name="description" content="SmartPark Agadir — Mobilité &amp; Stationnement Intelligent en temps réel">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="parking.css">
+</head>
+<body>
+
+  <!-- Floating Neumorphic Pill Navbar -->
+  <header class="navbar-wrapper">
+    <nav class="navbar" aria-label="Navigation principale">
+      <a href="#accueil" class="logo" data-route="accueil">
+        <div class="logo-svg-wrap" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="spPinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00B4FF"/>
+                <stop offset="55%" stop-color="#2563EB"/>
+                <stop offset="100%" stop-color="#0B1A30"/>
+              </linearGradient>
+              <linearGradient id="spWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0088FF"/>
+                <stop offset="100%" stop-color="#1d4ed8"/>
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" rx="60" fill="#FFFFFF"/>
+            <g fill="url(#spWaveGrad)">
+              <polygon points="12,72 12,50 22,45 22,70"/>
+              <polygon points="24,69 24,38 35,33 35,66"/>
+              <polygon points="37,65 37,52 44,56 44,64"/>
+            </g>
+            <path d="M8,74 Q32,65 55,64" stroke="#2563EB" stroke-width="2" fill="none"/>
+            <g fill="none" stroke="url(#spWaveGrad)" stroke-width="4.5" stroke-linecap="round">
+              <path d="M78,19 A16,16 0 0,1 94,35"/>
+              <path d="M80,12 A24,24 0 0,1 102,34"/>
+              <path d="M82,5 A32,32 0 0,1 110,33"/>
+            </g>
+            <path d="M60,18 C42,18 30,31 30,48 C30,68 60,92 60,92 C60,92 90,68 90,48 C90,31 78,18 60,18 Z" fill="url(#spPinGrad)"/>
+            <circle cx="60" cy="47" r="21" fill="#FFFFFF"/>
+            <path d="M50,55 L50,33 L62,33 C68,33 72,36.5 72,41.5 C72,46.5 68,50 62,50 L56,50 L56,55 Z M56,38.5 L56,44.5 L61.5,44.5 C64,44.5 65.5,43.3 65.5,41.5 C65.5,39.7 64,38.5 61.5,38.5 Z" fill="#0B1A30"/>
+            <rect x="43" y="53" width="34" height="16" rx="6" fill="#FFFFFF"/>
+            <path d="M48,59 L51,54 L69,54 L72,59 L75,60 L75,67 L71,67 L71,69 L67,69 L67,67 L53,67 L53,69 L49,69 L49,67 L45,67 L45,60 Z" fill="#0B1A30"/>
+            <polygon points="52,55 68,55 70,59 50,59" fill="#38BDF8"/>
+            <circle cx="49" cy="63" r="2" fill="#FFFFFF"/>
+            <circle cx="71" cy="63" r="2" fill="#FFFFFF"/>
+            <path d="M18,108 C35,92 85,88 94,76 C99,69 86,65 76,65 C92,64 108,69 104,79 C99,93 52,96 28,110 Z" fill="#0B1A30"/>
+            <path d="M24,106 C42,93 84,89 96,78" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="5,5" fill="none"/>
+          </svg>
+        </div>
+        <span class="logo-brand">SmartPark</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#accueil" class="nav-pill active" data-route="accueil">Accueil</a></li>
+        <li><a href="#parkings" class="nav-pill" data-route="parkings">Parkings</a></li>
+        <li><a href="#favoris" class="nav-pill" data-route="favoris">Favoris (<span id="favCount">0</span>)</a></li>
+        <li><a href="#tarifs" class="nav-pill" data-route="tarifs">Tarifs &amp; Zones</a></li>
+        <li><a href="#gps" class="nav-pill" id="locateNavBtn" data-route="gps">GPS Proche</a></li>
+      </ul>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero-banner" id="accueil">
+    <img
+      class="hero-bg-img"
+      src="image-agadir.jpg" 
+      alt="Vue panoramique de la baie et de la Marina d'Agadir"
+      referrerpolicy="no-referrer"
+    >
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag">
+          <i class="fa-solid fa-satellite-dish"></i> Mobilité Intelligente • Grand Agadir
+        </div>
+        <h1>Trouvez votre place de parking à Agadir en temps réel</h1>
+        <p id="geoStatus">Disponibilité instantanée, tarifs transparents et itinéraire GPS dans tous les quartiers d'Agadir.</p>
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" id="liveModeBtn" class="btn-live-mode active" aria-pressed="true" title="Activer ou désactiver la mise à jour en direct">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="liveModeText">Mode Live : ON</span>
+        </button>
+        <button type="button" id="locateBtn" class="btn-hero-gps">
+          <i class="fa-solid fa-location-crosshairs"></i> Parking le plus proche (GPS)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- KPI Summary Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon blue"><i class="fa-solid fa-square-parking"></i></div>
+        <div>
+          <span class="kpi-label">Parkings à Agadir</span>
+          <strong class="kpi-value" id="kpiTotalParkings">0</strong>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon green"><i class="fa-solid fa-car-side"></i></div>
+        <div>
+          <span class="kpi-label kpi-live-label">
+            Places libres en direct
+            <span id="kpiLiveIndicator" class="kpi-live-pill">LIVE</span>
+          </span>
+          <strong class="kpi-value green-text" id="kpiAvailableSpots">0</strong>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon amber"><i class="fa-solid fa-bolt"></i></div>
+        <div>
+          <span class="kpi-label">Option la plus proche</span>
+          <strong class="kpi-value" id="kpiNearestName">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filters -->
+    <section class="search-section" id="parkings">
+      <div class="search-row">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Rechercher un parking ou un quartier à Agadir (Marina, Talborjt, Founty, Souk El Had...)">
+          <button type="button" id="clearSearchBtn" class="clear-input-btn" title="Effacer">&times;</button>
+        </div>
+
+        <button type="button" id="filterDrawerBtn" class="btn-circle-filter" title="Afficher / masquer les filtres avancés" aria-expanded="true">
+          <i class="fa-solid fa-sliders"></i>
+        </button>
+      </div>
+
+      <div class="filters" id="advancedFilters">
+        <select id="zoneFilter">
+          <option value="all">Tous les quartiers d'Agadir</option>
+          <option value="Marina & Plage">Marina &amp; Plage</option>
+          <option value="Centre & Talborjt">Centre &amp; Talborjt</option>
+          <option value="Founty & Sonaba">Founty &amp; Sonaba</option>
+          <option value="Souk El Had & Dakhla">Souk El Had &amp; Dakhla</option>
+          <option value="Hay Mohammadi & Tilila">Hay Mohammadi &amp; Tilila</option>
+          <option value="Anza & Port">Anza &amp; Port</option>
+          <option value="Tikiouine & Aéroport">Tikiouine &amp; Aéroport</option>
+        </select>
+
+        <select id="statusFilter">
+          <option value="all">Tous les états</option>
+          <option value="available">Libre uniquement</option>
+          <option value="full">Complet (Plein)</option>
+        </select>
+
+        <select id="sortFilter">
+          <option value="distance">Trier : Plus proche</option>
+          <option value="price">Trier : Prix croissant</option>
+          <option value="spots">Trier : Plus de places</option>
+        </select>
+      </div>
+
+      <!-- Quick District Pills -->
+      <div class="city-pills-bar" id="zonePillsBar">
+        <button type="button" class="pill-btn active" data-zone="all">Tous les quartiers</button>
+        <button type="button" class="pill-btn" data-zone="Marina & Plage">Marina &amp; Plage</button>
+        <button type="button" class="pill-btn" data-zone="Centre & Talborjt">Centre &amp; Talborjt</button>
+        <button type="button" class="pill-btn" data-zone="Founty & Sonaba">Founty &amp; Sonaba</button>
+        <button type="button" class="pill-btn" data-zone="Souk El Had & Dakhla">Souk El Had &amp; Dakhla</button>
+        <button type="button" class="pill-btn" data-zone="Hay Mohammadi & Tilila">Hay Mohammadi</button>
+        <button type="button" class="pill-btn" data-zone="Anza & Port">Anza &amp; Port</button>
+        <button type="button" class="pill-btn" data-zone="Tikiouine & Aéroport">Tikiouine &amp; Aéroport</button>
+      </div>
+
+      <!-- Vehicle Type Selector Cards -->
+      <div class="vehicle-selector-wrapper">
+        <div class="vehicle-selector-header">
+          <span class="vehicle-selector-title">Types de véhicules acceptés</span>
+          <span class="vehicle-selector-hint" id="selectedVehicleLabel">Filtre actif : Voiture</span>
+        </div>
+
+        <div class="vehicle-cards-row" id="vehicleCardsRow">
+          <button type="button" class="vehicle-card active" data-vehicle="voiture">
+            <div class="vehicle-icon-box">
+              <i class="fa-solid fa-car"></i>
+            </div>
+            <span>Voiture</span>
+          </button>
+
+          <button type="button" class="vehicle-card" data-vehicle="moto">
+            <div class="vehicle-icon-box">
+              <i class="fa-solid fa-motorcycle"></i>
+            </div>
+            <span>Moto</span>
+          </button>
+
+          <button type="button" class="vehicle-card" data-vehicle="camionnette">
+            <div class="vehicle-icon-box">
+              <i class="fa-solid fa-van-shuttle"></i>
+            </div>
+            <span>Camionnette</span>
+          </button>
+
+          <button type="button" class="vehicle-card" data-vehicle="bus_camion">
+            <div class="vehicle-icon-box">
+              <i class="fa-solid fa-bus"></i>
+            </div>
+            <span>Bus / Camion</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parking Cards Grid -->
+    <section id="parkingGrid" class="parking-grid"></section>
+
+    <!-- Tarifs & Zones Overview -->
+    <section class="tarifs-section" id="tarifs">
+      <div class="tarifs-header">
+        <h2>Grille Tarifaire par Zone — Agadir</h2>
+        <p>Aperçu des tarifs horaires moyens appliqués dans les principaux secteurs de stationnement d'Agadir.</p>
+      </div>
+      <div class="tarifs-grid">
+        <div class="tarif-card">
+          <span class="tarif-zone">Zone Balnéaire (Marina &amp; Corniche)</span>
+          <strong>5 MAD <span>/ heure</span></strong>
+          <p>Accès direct plage, Marina d'Agadir et promenade du 20 Août. Surveillance 24h/24.</p>
+        </div>
+        <div class="tarif-card">
+          <span class="tarif-zone">Centre-Ville &amp; Quartiers Commerciaux</span>
+          <strong>3 – 4 MAD <span>/ heure</span></strong>
+          <p>Talborjt, Avenue Hassan II, Souk El Had, Dakhla et Salam.</p>
+        </div>
+        <div class="tarif-card">
+          <span class="tarif-zone">Zones Périphériques &amp; Aéroport</span>
+          <strong>2 – 10 MAD <span>/ heure</span></strong>
+          <p>Anza, Hay Mohammadi, Tikiouine (2-3 MAD/h) et Aéroport Al Massira (10 MAD/h).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+            <rect width="120" height="120" rx="60" fill="#0B1A30"/>
+            <path d="M60,18 C42,18 30,31 30,48 C30,68 60,92 60,92 C60,92 90,68 90,48 C90,31 78,18 60,18 Z" fill="#2563EB"/>
+            <circle cx="60" cy="47" r="20" fill="#FFFFFF"/>
+            <path d="M50,55 L50,33 L62,33 C68,33 72,36.5 72,41.5 C72,46.5 68,50 62,50 L56,50 L56,55 Z M56,38.5 L56,44.5 L61.5,44.5 C64,44.5 65.5,43.3 65.5,41.5 C65.5,39.7 64,38.5 61.5,38.5 Z" fill="#0B1A30"/>
+          </svg>
+        </div>
+        <span>SmartPark Agadir</span>
+      </div>
+      <p>Plateforme de stationnement intelligent — Tous les parkings d'Agadir en temps réel.</p>
+    </div>
+  </footer>
+
+  <!-- Details & Cost Estimator Modal -->
+  <div id="detailsModal" class="modal">
+    <div class="modal-content">
+      <button type="button" class="close-btn" aria-label="Fermer">&times;</button>
+      <img id="modalImg" src="" alt="Parking" referrerpolicy="no-referrer">
+      <div class="modal-body">
+        <div class="modal-top">
+          <h2 id="modalTitle">Parking</h2>
+          <span id="modalBadge" class="badge available">Libre</span>
+        </div>
+        <p class="modal-loc"><i class="fa-solid fa-location-dot"></i> <span id="modalLocation">Agadir</span> • <strong id="modalDistance">0 km</strong></p>
+
+        <div id="modalVehicles" class="modal-vehicles"></div>
+
+        <div class="modal-stats">
+          <div class="stat-box">
+            <span>Tarif horaire</span>
+            <strong id="modalPrice">5 MAD / h</strong>
+          </div>
+          <div class="stat-box">
+            <span>Capacité totale</span>
+            <strong id="modalTotal">100 places</strong>
+          </div>
+          <div class="stat-box">
+            <span>Évaluation</span>
+            <strong id="modalRating">★ 4.8</strong>
+          </div>
+        </div>
+
+        <div class="estimator-box">
+          <div class="estimator-header">
+            <label for="hoursRange">Durée estimée : <strong id="hoursVal">2 heures</strong></label>
+            <span class="estimated-total">Total : <strong id="estimatedCost">10 MAD</strong></span>
+          </div>
+          <input type="range" id="hoursRange" min="1" max="12" value="2">
+        </div>
+
+        <a id="mapsLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-directions">
+          <i class="fa-solid fa-diamond-turn-right"></i> Démarrer l'itinéraire Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="parking.js" defer></script>
+</body>
+</html>
