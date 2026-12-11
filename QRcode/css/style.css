@@ -72,7 +72,17 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   border-radius: 14px;
   background: rgba(255,255,255,.09);
 }
-.brand-mark svg { width: 28px; height: 28px; }
+.brand-mark img {width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: contain;
+  background-color: #FFFFFF;
+  padding: 3px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow:
+    4px 4px 10px rgba(11, 37, 69, 0.12),
+    -2px -2px 6px rgba(255, 255, 255, 0.9);
+  flex-shrink: 0; }
 .brand-copy strong { display: block; font-size: 19px; letter-spacing: .2px; }
 .brand-copy small { display: block; margin-top: 3px; color: #B8CBE2; font-size: 11px; }
 .header-label {
