@@ -19,7 +19,7 @@ const parkings = [
     lat: 30.4258,
     lng: -9.6133,
     vehicles: ["voiture", "moto"],
-    image: "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=600&q=80"
+    image: "images-parking/parking-marina-agadir.jpg"
   },
   {
     id: 2,
@@ -33,7 +33,7 @@ const parkings = [
     lat: 30.4136,
     lng: -9.6039,
     vehicles: ["voiture", "moto", "camionnette"],
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80"
+    image: "images-parking/parking-corniche.jpg"
   },
   {
     id: 3,
@@ -47,7 +47,7 @@ const parkings = [
     lat: 30.4178,
     lng: -9.5985,
     vehicles: ["voiture", "moto"],
-    image: "https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=600&q=80"
+    image: "images-parking/parking-vallee-des-oiseaux.jpg"
   },
   {
     id: 4,
@@ -61,7 +61,7 @@ const parkings = [
     lat: 30.4162,
     lng: -9.5968,
     vehicles: ["voiture", "moto", "camionnette"],
-    image: "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=600&q=80"
+    image: "images-parking/parking-place-al-amal.jpg"
   },
   {
     id: 5,
@@ -75,7 +75,7 @@ const parkings = [
     lat: 30.4222,
     lng: -9.5911,
     vehicles: ["voiture", "moto"],
-    image: "https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=600&q=80"
+    image: "images-parking/parking-talborjt-centre.jpg"
   },
   {
     id: 6,
@@ -89,7 +89,7 @@ const parkings = [
     lat: 30.4204,
     lng: -9.5882,
     vehicles: ["voiture", "moto", "camionnette"],
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80"
+    image: "images-parking/parking-jardin-ibn-zaidoun.jpg"
   },
   {
     id: 7,
@@ -103,7 +103,7 @@ const parkings = [
     lat: 30.4150,
     lng: -9.5904,
     vehicles: ["voiture", "moto"],
-    image: "https://images.unsplash.com/photo-1573348722427-f1d6819fdf98?auto=format&fit=crop&w=600&q=80"
+    image: "images-parking/parking-avenue-general-kettani.jpg"
   },
   {
     id: 8,
@@ -117,7 +117,7 @@ const parkings = [
     lat: 30.4095,
     lng: -9.5852,
     vehicles: ["voiture", "moto", "camionnette"],
-    image: "https://images.unsplash.com/photo-1573348722427-f1d6819fdf98?auto=format&fit=crop&w=600&q=80"
+    image: "images-parking/parking-souk-el-had.jpg"
   },
   {
     id: 9,
@@ -131,7 +131,7 @@ const parkings = [
     lat: 30.4048,
     lng: -9.5635,
     vehicles: ["voiture", "moto", "camionnette"],
-    image: "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=600&q=80"
+    image: "images-parking/parking-cite-dakhla.jpg"
   },
   {
     id: 10,
@@ -145,7 +145,7 @@ const parkings = [
     lat: 30.4012,
     lng: -9.5558,
     vehicles: ["voiture", "moto", "camionnette", "bus_camion"],
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80"
+    image: "images-parking/parking-quartier-salam.jpg"
   },
   {
     id: 11,
@@ -159,7 +159,7 @@ const parkings = [
     lat: 30.3975,
     lng: -9.5915,
     vehicles: ["voiture", "moto", "camionnette", "bus_camion"],
-    image: "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=600&q=80"
+    image: "images-parking/parking-agadir-bay-founty.jpg"
   },
   {
     id: 12,
@@ -173,7 +173,7 @@ const parkings = [
     lat: 30.3910,
     lng: -9.5948,
     vehicles: ["voiture", "moto", "bus_camion"],
-    image: "https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=600&q=80"
+    image: "images-parking/parking-palais-des-congres.jpg"
   },
   {
     id: 13,
@@ -187,7 +187,7 @@ const parkings = [
     lat: 30.4185,
     lng: -9.5462,
     vehicles: ["voiture", "moto", "camionnette"],
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80"
+    image: "images-parking/parking-hay-mohammadi.jpg"
   },
   {
     id: 14,
@@ -201,7 +201,7 @@ const parkings = [
     lat: 30.4272,
     lng: -9.5405,
     vehicles: ["voiture", "moto", "camionnette", "bus_camion"],
-    image: "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=600&q=80"
+    image: "images-parking/parking-grand-stade-adrar.jpg"
   },
   {
     id: 15,
@@ -215,7 +215,7 @@ const parkings = [
     lat: 30.4492,
     lng: -9.6540,
     vehicles: ["voiture", "moto", "camionnette"],
-    image: "https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=600&q=80"
+    image: "images-parking/parking-anza-plage-surf.jpg"
   },
   {
     id: 16,
@@ -229,7 +229,7 @@ const parkings = [
     lat: 30.4310,
     lng: -9.6245,
     vehicles: ["voiture", "moto", "camionnette", "bus_camion"],
-    image: "https://images.unsplash.com/photo-1573348722427-f1d6819fdf98?auto=format&fit=crop&w=600&q=80"
+    image: "images-parking/parking-port-de-peche-agadir.jpg"
   },
   {
     id: 17,
@@ -243,7 +243,7 @@ const parkings = [
     lat: 30.3695,
     lng: -9.4932,
     vehicles: ["voiture", "moto", "camionnette", "bus_camion"],
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80"
+    image: "images-parking/parking-centre-tikiouine.jpg"
   },
   {
     id: 18,
@@ -257,7 +257,7 @@ const parkings = [
     lat: 30.3225,
     lng: -9.4131,
     vehicles: ["voiture", "moto", "camionnette", "bus_camion"],
-    image: "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=600&q=80"
+    image: "images-parking/parking-aeroport-agadir-al-massira.jpg"
   }
 ];
 
