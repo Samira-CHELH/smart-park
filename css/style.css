@@ -31,7 +31,9 @@ h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:800}
 .btn-sm{padding:10px 20px;font-size:.9rem}
 
 /* nav */
-.nav-wrap{position:fixed;inset:14px 0 auto;z-index:50;display:flex;justify-content:center;padding:0 14px;transition:.3s}
+.nav-wrap{position:fixed;inset:14px 0 auto;z-index:50;width:100%;display:flex;justify-content:center;padding:0 14px;pointer-events:none;transition:.3s}
+.nav-wrap .nav{pointer-events:auto}
+.nav-wrap.scrolled .nav{box-shadow:0 10px 34px rgba(9,43,76,.16)}
 .nav{width:min(1180px,100%);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px 14px 8px 22px;border-radius:99px;
   background:rgba(255,255,255,.62);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);
   border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 32px rgba(9,43,76,.12)}

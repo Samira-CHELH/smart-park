@@ -1,3 +1,4 @@
+
 :root {
   --bg-main: #E6F1FD;
   --bg-card: #FFFFFF;
@@ -91,14 +92,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 
 .nav-brand:hover img {
   transform: scale(1.04);
-}
-
-.welcome-text {
-  max-width: 700px;
-  margin: 11px 0 0;
-  color: #061d39;
-  font-size: 14px;
-  line-height: 1.7;
 }
 
 .nav-links {
@@ -261,6 +254,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .eyebrow { margin: 0 0 8px; color: var(--blue); font-size: 10px; font-weight: 850; letter-spacing: 1.3px; }
 .welcome .eyebrow { color: #91BFFF; }
 h1 { margin: 0; color: var(--white); font-size: clamp(27px, 4vw, 37px); letter-spacing: -.9px; line-height: 1.14; }
+.welcome-text { max-width: 700px; margin: 11px 0 0; color: #101925; font-size: 14px; line-height: 1.7; text-align: left; }
 .welcome-art { width: 136px; height: 116px; flex: 0 0 136px; position: relative; display: grid; place-items: center; }
 .art-orbit { position: absolute; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; }
 .art-orbit-one { width: 112px; height: 112px; }
