@@ -13,69 +13,49 @@
 </head>
 <body>
 
-  <!-- Floating Neumorphic Pill Navbar -->
-  <header class="navbar-wrapper">
-    <nav class="navbar" aria-label="Navigation principale">
-      <a href="#accueil" class="logo" data-route="accueil">
-        <div class="logo-svg-wrap" aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-            <defs>
-              <linearGradient id="spPinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#00B4FF"/>
-                <stop offset="55%" stop-color="#2563EB"/>
-                <stop offset="100%" stop-color="#0B1A30"/>
-              </linearGradient>
-              <linearGradient id="spWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#0088FF"/>
-                <stop offset="100%" stop-color="#1d4ed8"/>
-              </linearGradient>
-            </defs>
-            <rect width="120" height="120" rx="60" fill="#FFFFFF"/>
-            <g fill="url(#spWaveGrad)">
-              <polygon points="12,72 12,50 22,45 22,70"/>
-              <polygon points="24,69 24,38 35,33 35,66"/>
-              <polygon points="37,65 37,52 44,56 44,64"/>
-            </g>
-            <path d="M8,74 Q32,65 55,64" stroke="#2563EB" stroke-width="2" fill="none"/>
-            <g fill="none" stroke="url(#spWaveGrad)" stroke-width="4.5" stroke-linecap="round">
-              <path d="M78,19 A16,16 0 0,1 94,35"/>
-              <path d="M80,12 A24,24 0 0,1 102,34"/>
-              <path d="M82,5 A32,32 0 0,1 110,33"/>
-            </g>
-            <path d="M60,18 C42,18 30,31 30,48 C30,68 60,92 60,92 C60,92 90,68 90,48 C90,31 78,18 60,18 Z" fill="url(#spPinGrad)"/>
-            <circle cx="60" cy="47" r="21" fill="#FFFFFF"/>
-            <path d="M50,55 L50,33 L62,33 C68,33 72,36.5 72,41.5 C72,46.5 68,50 62,50 L56,50 L56,55 Z M56,38.5 L56,44.5 L61.5,44.5 C64,44.5 65.5,43.3 65.5,41.5 C65.5,39.7 64,38.5 61.5,38.5 Z" fill="#0B1A30"/>
-            <rect x="43" y="53" width="34" height="16" rx="6" fill="#FFFFFF"/>
-            <path d="M48,59 L51,54 L69,54 L72,59 L75,60 L75,67 L71,67 L71,69 L67,69 L67,67 L53,67 L53,69 L49,69 L49,67 L45,67 L45,60 Z" fill="#0B1A30"/>
-            <polygon points="52,55 68,55 70,59 50,59" fill="#38BDF8"/>
-            <circle cx="49" cy="63" r="2" fill="#FFFFFF"/>
-            <circle cx="71" cy="63" r="2" fill="#FFFFFF"/>
-            <path d="M18,108 C35,92 85,88 94,76 C99,69 86,65 76,65 C92,64 108,69 104,79 C99,93 52,96 28,110 Z" fill="#0B1A30"/>
-            <path d="M24,106 C42,93 84,89 96,78" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="5,5" fill="none"/>
-          </svg>
-        </div>
-        <span class="logo-brand">SmartPark</span>
+  <!-- NAVBAR -->
+  <div class="navbar-wrapper">
+    <header class="navbar">
+      <a class="nav-brand" href="index.html" data-route="accueil" aria-label="SmartPark — Accueil">
+        <img src="wht.jpg" alt="SmartPark Logo">
       </a>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="index.html" class="nav-pill active" data-route="accueil">Accueil</a></li>
-        <li><a href="#parkings" class="nav-pill" data-route="parkings">Parkings</a></li>
-        <li><a href="#favoris" class="nav-pill" data-route="favoris">Favoris (<span id="favCount">0</span>)</a></li>
-        <li><a href="#tarifs" class="nav-pill" data-route="tarifs">Tarifs &amp; Zones</a></li>
-        <li><a href="#gps" class="nav-pill" id="locateNavBtn" data-route="gps">GPS Proche</a></li>
-      </ul>
+      <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+        <a href="index.html" class="nav-link active" data-route="accueil">Accueil</a>
+        <a href="parking.html" class="nav-link" data-route="parkings">Trouver un parking</a>
+        <a href="qrcode.html" class="nav-link" data-route="connexion">Connexion</a>
+      </nav>
 
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+      <div class="nav-actions">
+        <div class="lang-select-wrap">
+          <select class="lang-select" aria-label="Choisir la langue">
+            <option value="fr" selected>FR</option>
+            <option value="en">EN</option>
+            <option value="ar">AR</option>
+          </select>
+        </div>
+
+        <button class="nav-search-btn" type="button" aria-label="Rechercher">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+        </button>
+
+        <a href="parking.html" class="nav-cta-btn">Trouver un parking</a>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
         <i class="fa-solid fa-bars"></i>
       </button>
-    </nav>
-  </header>
+    </header>
+  </div>
 
   <!-- Hero Banner -->
   <section class="hero-banner" id="accueil">
     <img
       class="hero-bg-img"
-      src="image-agadir.jpg" 
+      src="image-agadir.jpg"
       alt="Vue panoramique de la baie et de la Marina d'Agadir"
       referrerpolicy="no-referrer"
     >
@@ -84,7 +64,7 @@
     <div class="hero-inner">
       <div>
         <div class="hero-tag">
-          <i class="fa-solid fa-satellite-dish"></i> Mobilité Intelligente • Grand Agadir
+          <i class="fa-solid fa-satellite-dish"></i> Mobilité Intelligente • Agadir
         </div>
         <h1>Trouvez votre place de parking à Agadir en temps réel</h1>
         <p id="geoStatus">Disponibilité instantanée, tarifs transparents et itinéraire GPS dans tous les quartiers d'Agadir.</p>
@@ -172,7 +152,7 @@
         </select>
       </div>
 
-      <!-- Quick District Pills -->
+      <!-- Quick District Pills (Agadir uniquement) -->
       <div class="city-pills-bar" id="zonePillsBar">
         <button type="button" class="pill-btn active" data-zone="all">Tous les quartiers</button>
         <button type="button" class="pill-btn" data-zone="Marina & Plage">Marina &amp; Plage</button>
@@ -226,11 +206,29 @@
     <!-- Parking Cards Grid -->
     <section id="parkingGrid" class="parking-grid"></section>
 
-    <!-- Tarifs & Zones Overview -->
-    <section class="tarifs-section" id="tarifs">
-      <div class="tarifs-header">
-        <h2>Grille Tarifaire par Zone — Agadir</h2>
-        <p>Aperçu des tarifs horaires moyens appliqués dans les principaux secteurs de stationnement d'Agadir.</p>
+    <!-- Espace Dédié : Favoris -->
+    <section class="dedicated-section favorites-section" id="favoris" aria-labelledby="favoritesTitle">
+      <div class="dedicated-header">
+        <div>
+          <span class="dedicated-badge"><i class="fa-solid fa-heart"></i> Espace Favoris</span>
+          <h2 id="favoritesTitle">Mes parkings favoris à Agadir (<span id="favSectionCount">0</span>)</h2>
+          <p>Retrouvez rapidement vos parkings enregistrés à Agadir et accédez à leur disponibilité en un clic.</p>
+        </div>
+        <button type="button" id="toggleFavFilterBtn" class="btn-outline-pill">
+          <i class="fa-solid fa-filter"></i> Afficher uniquement les favoris
+        </button>
+      </div>
+      <div id="favoritesList" class="favorites-list-grid"></div>
+    </section>
+
+    <!-- Espace Dédié : Tarifs & Zones -->
+    <section class="dedicated-section tarifs-section" id="tarifs" aria-labelledby="tarifsTitle">
+      <div class="dedicated-header">
+        <div>
+          <span class="dedicated-badge"><i class="fa-solid fa-tags"></i> Espace Tarifs &amp; Zones</span>
+          <h2 id="tarifsTitle">Grille Tarifaire par Zone — Agadir</h2>
+          <p>Aperçu des tarifs horaires moyens appliqués dans les principaux secteurs de stationnement d'Agadir.</p>
+        </div>
       </div>
       <div class="tarifs-grid">
         <div class="tarif-card">
@@ -252,21 +250,84 @@
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <div class="footer-logo" aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-            <rect width="120" height="120" rx="60" fill="#0B1A30"/>
-            <path d="M60,18 C42,18 30,31 30,48 C30,68 60,92 60,92 C60,92 90,68 90,48 C90,31 78,18 60,18 Z" fill="#2563EB"/>
-            <circle cx="60" cy="47" r="20" fill="#FFFFFF"/>
-            <path d="M50,55 L50,33 L62,33 C68,33 72,36.5 72,41.5 C72,46.5 68,50 62,50 L56,50 L56,55 Z M56,38.5 L56,44.5 L61.5,44.5 C64,44.5 65.5,43.3 65.5,41.5 C65.5,39.7 64,38.5 61.5,38.5 Z" fill="#0B1A30"/>
-          </svg>
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand-col">
+          <div class="footer-logo-box">
+            <img src="wht.jpg" alt="SmartPark Logo">
+          </div>
+          <p class="footer-tagline">Smart parking for a smoother journey in Agadir.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+            <a href="#" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="5" width="20" height="14" rx="4"></rect>
+                <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"></polygon>
+              </svg>
+            </a>
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+          </div>
         </div>
-        <span>SmartPark Agadir</span>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#parkings">Find Parking</a></li>
+            <li><a href="#favoris">Favorites</a></li>
+            <li><a href="#tarifs">Parking Areas &amp; Tarifs</a></li>
+            <li><a href="#accueil">About Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Information</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-newsletter">
+          <h4>Stay Connected</h4>
+          <p>Get the latest updates and parking tips.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault();">
+            <input type="email" placeholder="Your email address" aria-label="Your email address" required>
+            <button type="submit" aria-label="S'abonner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14"></path>
+                <path d="m13 6 6 6-6 6"></path>
+              </svg>
+            </button>
+          </form>
+        </div>
       </div>
-      <p>Plateforme de stationnement intelligent — Tous les parkings d'Agadir en temps réel.</p>
+
+      <div class="footer-bottom">
+        <span>© 2026 Smart Park Agadir. All rights reserved.</span>
+        <span>A smarter city. A better journey.</span>
+      </div>
     </div>
   </footer>
 

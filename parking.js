@@ -261,7 +261,6 @@ const parkings = [
   }
 ];
 
-// Position par défaut : Centre d'Agadir
 let userLat = 30.4165;
 let userLng = -9.5930;
 
@@ -307,6 +306,53 @@ function updateDistances() {
   });
 }
 
+function renderFavoritesSection() {
+  const favListEl = document.getElementById("favoritesList");
+  const favSectionCountEl = document.getElementById("favSectionCount");
+  const toggleBtn = document.getElementById("toggleFavFilterBtn");
+
+  if (favSectionCountEl) {
+    favSectionCountEl.textContent = favorites.length;
+  }
+
+  if (toggleBtn) {
+    toggleBtn.classList.toggle("active", showOnlyFavorites);
+  }
+
+  if (!favListEl) return;
+
+  const favParkings = parkings.filter(p => favorites.includes(p.id));
+
+  if (favParkings.length === 0) {
+    favListEl.innerHTML = `
+      <div class="favorites-empty">
+        Aucun parking favori enregistré pour le moment à Agadir. Cliquez sur l'icône <i class="fa-solid fa-heart"></i> d'un parking pour l'ajouter ici.
+      </div>
+    `;
+    return;
+  }
+
+  favListEl.innerHTML = favParkings.map(p => {
+    const isAvailable = p.availableSpots > 0;
+    return `
+      <div class="fav-item-card">
+        <div class="fav-item-info">
+          <strong>${p.name}</strong>
+          <span>${p.zone} • ${p.price} MAD / h • ${p.distance} km</span>
+        </div>
+        <div class="fav-item-meta">
+          <span class="fav-spots-pill ${isAvailable ? '' : 'full'}">
+            ${isAvailable ? `${p.availableSpots} libres` : 'Plein'}
+          </span>
+          <button type="button" class="fav-remove-btn" data-fav-id="${p.id}" title="Retirer des favoris">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
 function toggleFavorite(id) {
   if (favorites.includes(id)) {
     favorites = favorites.filter(favId => favId !== id);
@@ -316,14 +362,12 @@ function toggleFavorite(id) {
   try {
     localStorage.setItem("smartpark_agadir_favs", JSON.stringify(favorites));
   } catch (e) {}
-  document.getElementById("favCount").textContent = favorites.length;
   filterAndSort();
 }
 
 function renderParkings(list) {
   const parkingGrid = document.getElementById("parkingGrid");
   parkingGrid.innerHTML = "";
-  document.getElementById("favCount").textContent = favorites.length;
 
   const totalAvailableSpots = list.reduce((sum, p) => sum + p.availableSpots, 0);
   const availableParkings = list.filter(p => p.availableSpots > 0);
@@ -336,6 +380,8 @@ function renderParkings(list) {
   document.getElementById("kpiNearestName").textContent = nearestParking
     ? `${nearestParking.name} (${nearestParking.distance} km)`
     : "Aucune place libre";
+
+  renderFavoritesSection();
 
   if (list.length === 0) {
     parkingGrid.innerHTML = `
@@ -486,7 +532,7 @@ function resetFilters() {
 }
 
 function setActiveNavPill(routeName) {
-  document.querySelectorAll(".nav-pill").forEach(link => {
+  document.querySelectorAll(".nav-link").forEach(link => {
     link.classList.toggle("active", link.dataset.route === routeName);
   });
 }
@@ -508,7 +554,6 @@ function updateModalLiveStatus() {
 function simulateLiveTick() {
   if (!isLiveMode) return;
 
-  // Met à jour 2 à 3 parkings aléatoires pour refléter le trafic en direct
   const updatesCount = Math.floor(Math.random() * 2) + 2;
   const pickedIndices = new Set();
 
@@ -521,7 +566,6 @@ function simulateLiveTick() {
     const possibleSteps = [-2, -1, 1, 2, 3];
     let delta = possibleSteps[Math.floor(Math.random() * possibleSteps.length)];
 
-    // Si le parking est plein, favoriser une libération de place
     if (p.availableSpots === 0) {
       delta = Math.random() > 0.35 ? 1 : 2;
     }
@@ -614,7 +658,7 @@ function locateNearestParking() {
   }
 }
 
-// Event delegation for Parking Grid buttons (favorite & details)
+// Event delegation for Parking Grid buttons
 document.getElementById("parkingGrid").addEventListener("click", (e) => {
   const favBtn = e.target.closest("[data-fav-id]");
   if (favBtn) {
@@ -628,33 +672,31 @@ document.getElementById("parkingGrid").addEventListener("click", (e) => {
   }
 });
 
+// Event delegation for Favorites Section buttons
+document.getElementById("favoritesList").addEventListener("click", (e) => {
+  const removeBtn = e.target.closest("[data-fav-id]");
+  if (removeBtn) {
+    toggleFavorite(Number(removeBtn.dataset.favId));
+  }
+});
+
+document.getElementById("toggleFavFilterBtn").addEventListener("click", () => {
+  showOnlyFavorites = !showOnlyFavorites;
+  filterAndSort();
+});
+
 // Live Mode toggle event
 document.getElementById("liveModeBtn").addEventListener("click", toggleLiveMode);
 
-// Navigation pills events
+// Navigation links events
 document.getElementById("navLinks").addEventListener("click", (e) => {
-  const link = e.target.closest(".nav-pill");
+  const link = e.target.closest(".nav-link");
   if (!link) return;
 
   const route = link.dataset.route;
-  setActiveNavPill(route);
-
-  if (route === "favoris") {
-    e.preventDefault();
-    showOnlyFavorites = true;
-    filterAndSort();
-    document.getElementById("parkings").scrollIntoView({ behavior: "smooth" });
-  } else if (route === "parkings") {
-    showOnlyFavorites = false;
-    filterAndSort();
-  } else if (route === "accueil") {
-    showOnlyFavorites = false;
-    filterAndSort();
-  } else if (route === "gps") {
-    e.preventDefault();
-    locateNearestParking();
+  if (route) {
+    setActiveNavPill(route);
   }
-
   document.getElementById("navLinks").classList.remove("open");
 });
 
@@ -663,7 +705,6 @@ document.getElementById("mobileMenuBtn").addEventListener("click", () => {
 });
 
 document.getElementById("locateBtn").addEventListener("click", () => {
-  setActiveNavPill("gps");
   locateNearestParking();
 });
 
