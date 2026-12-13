@@ -11,16 +11,42 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="SmartPark — Espace client">
-      <span class="brand-mark" aria-hidden="true">
-        <img src="wht.jpg" alt="">
-      </span>
-      <span class="brand-copy"><strong>SmartPark</strong><small>Stationnement intelligent</small></span>
-    </a>
-    <span class="header-label"><span class="header-dot"></span><a class="header-home-button" href="index.html" role="button">Retourner à l'accueil</a></span>
-  </header>
 
+  <!-- NAVBAR -->
+  <div class="navbar-wrapper">
+    <header class="navbar">
+      <a class="nav-brand" href="index.html" aria-label="SmartPark — Accueil">
+        <img src="wht.jpg" alt="SmartPark Logo">
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="index.html" class="nav-link active">Accueil</a>
+        <a href="parking.html" class="nav-link">Trouver un parking</a>
+        <a href="login.html" class="nav-link">Connexion</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-select-wrap">
+          <select class="lang-select" aria-label="Choisir la langue">
+            <option value="fr" selected>FR</option>
+            <option value="en">EN</option>
+            <option value="ar">AR</option>
+          </select>
+        </div>
+
+        <button class="nav-search-btn" type="button" aria-label="Rechercher">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+        </button>
+
+        <a href="parkings.html" class="nav-cta-btn">Trouver un parking</a>
+      </div>
+    </header>
+  </div>
+
+  <!-- CONTENU PRINCIPAL -->
   <main id="top" class="container">
     <section class="welcome" aria-labelledby="welcomeTitle">
       <div class="welcome-copy">
@@ -170,11 +196,92 @@
         </div>
       </div>
     </section>
-
-    <footer class="page-footer">
-      <span class="footer-brand">SmartPark</span>
-      <span>SmartPark · Espace personnel du client</span>
-    </footer>
   </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <!-- Colonne 1 : Logo & Réseaux -->
+        <div class="footer-col footer-brand-col">
+          <div class="footer-logo-box">
+            <img src="wht.jpg" alt="SmartPark Logo">
+          </div>
+          <p class="footer-tagline">Smart parking for a smoother journey in Agadir.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+            <a href="#" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="5" width="20" height="14" rx="4"></rect>
+                <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"></polygon>
+              </svg>
+            </a>
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Colonne 2 : Quick Links -->
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="parkings.html">Find Parking</a></li>
+            <li><a href="#">Parking Areas</a></li>
+            <li><a href="#">How It Works</a></li>
+            <li><a href="#">About Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Colonne 3 : Information -->
+        <div class="footer-col">
+          <h4>Information</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+
+        <!-- Colonne 4 : Newsletter -->
+        <div class="footer-col footer-newsletter">
+          <h4>Stay Connected</h4>
+          <p>Get the latest updates and parking tips.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault();">
+            <input type="email" placeholder="Your email address" aria-label="Your email address" required>
+            <button type="submit" aria-label="S'abonner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14"></path>
+                <path d="m13 6 6 6-6 6"></path>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Smart Park Agadir. All rights reserved.</span>
+        <span>A smarter city. A better journey.</span>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
