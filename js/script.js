@@ -69,9 +69,9 @@
         <div class="ph" style="background:linear-gradient(135deg,${a.tint[0]},${a.tint[1]})">${bg}${a.image ? '' : pIcon}
           <span class="badge"><i class="dot ${k}"></i>${label}</span></div>
         <div class="body">
-          <h3>${a.name}</h3><p class="addr">📍 ${a.address}</p>
+          <h3>${a.name}</h3><p class="addr"> ${a.address}</p>
           <div class="bar"><i data-w="${Math.round(a.free / a.total * 100)}" style="background:${colors[k]}"></i></div>
-          <div class="meta"><span>${a.free} / ${a.total} spaces</span><span>🚶 ${a.min} min</span></div>
+          <div class="meta"><span>${a.free} / ${a.total} spaces</span><span> ${a.min} min</span></div>
           <button class="link" data-id="${a.id}">View Details →</button>
         </div></article>`;
     }).join('');
