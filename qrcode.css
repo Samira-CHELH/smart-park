@@ -113,7 +113,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 }
 
 .nav-link:hover {
-  color: var(--blue);
+  color: #1d4ed8;
 }
 
 .nav-link.active {
