@@ -120,22 +120,7 @@ body {
   color: var(--blue);
 }
 
-.nav-link.active {
-  color: var(--blue);
-  font-weight: 700;
-}
 
-.nav-link.active::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -4px;
-  transform: translateX(-50%);
-  width: 22px;
-  height: 3.5px;
-  border-radius: 999px;
-  background: var(--blue);
-}
 
 .nav-actions {
   display: flex;
