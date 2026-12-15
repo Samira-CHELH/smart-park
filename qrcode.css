@@ -232,6 +232,106 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   filter: brightness(1.05);
 }
 
+.burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #092B4C;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.burger span {
+  width: 17px;
+  height: 2px;
+  border-radius: 2px;
+  background: #FFFFFF;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.burger[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.burger[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.burger[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+@media (max-width: 960px) {
+  .navbar {
+    position: relative;
+    gap: 10px;
+    padding: 8px 12px 8px 14px;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .burger {
+    display: flex;
+  }
+
+  /* Keep dropdown strictly as a floating overlay, never pushing content */
+  .nav-links {
+    display: flex;
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 14px 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    border-radius: 22px;
+    background: #FFFFFF;
+    border: 1px solid #DCE7F2;
+    box-shadow: 0 18px 38px rgba(9, 43, 76, 0.18);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    z-index: 150;
+  }
+
+  .nav-links.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .nav-links .nav-link {
+    display: block;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-search-btn {
+    display: none;
+  }
+
+  .nav-cta-btn {
+    display: none;
+  }
+}
+
 /* ==================== MAIN CONTAINER ==================== */
 .container {
   width: min(1160px, calc(100% - 40px));
@@ -239,6 +339,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   flex: 1;
 }
 
+/* Fix image extension if your file is parking-agadir.jpeg */
 .welcome {
   position: relative;
   min-height: 180px;
@@ -255,6 +356,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   background: url('parking-agadir.jpg') center 52% / cover no-repeat;
   box-shadow: 0 14px 36px rgba(53, 86, 136, 0.345);
   isolation: isolate;
+}
+
+.cancel-mark {
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 700;
 }
 
 .welcome::before {
@@ -665,9 +772,6 @@ label { color: #34445B; font-size: 12px; font-weight: 750; }
 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 960px) {
-  .nav-links {
-    display: none;
-  }
   .footer-grid {
     grid-template-columns: 1fr 1fr;
     gap: 32px;

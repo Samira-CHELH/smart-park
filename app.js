@@ -32,6 +32,54 @@
     lastMovement: document.getElementById("lastMovement")
   };
 
+  (() => {
+    const burger = document.getElementById("burgerBtn");
+    const navLinks = document.getElementById("navLinks");
+    if (!burger || !navLinks) return;
+
+    const navigationItems = [
+      { label: "Accueil", href: "index.html" },
+      { label: "Trouver un parking", href: "parking.html" },
+      { label: "Connexion", href: "qrcode.html" }
+    ];
+
+    navigationItems.forEach(item => {
+      const exists = Array.from(navLinks.querySelectorAll("a")).some(link =>
+        link.textContent.trim().toLocaleLowerCase("fr-FR") === item.label.toLocaleLowerCase("fr-FR")
+      );
+
+      if (!exists) {
+        const link = document.createElement("a");
+        link.textContent = item.label;
+        link.href = item.href;
+        navLinks.appendChild(link);
+      }
+    });
+
+    const setMenuState = open => {
+      navLinks.classList.toggle("open", open);
+      burger.setAttribute("aria-expanded", String(open));
+    };
+
+    burger.addEventListener("click", event => {
+      event.stopPropagation(); 
+      const isOpen = navLinks.classList.contains("open");
+      setMenuState(!isOpen);
+    });
+
+    navLinks.addEventListener("click", event => {
+      if (event.target.closest("a")) setMenuState(false);
+    });
+
+    document.addEventListener("click", event => {
+      if (!event.target.closest(".navbar-wrapper")) setMenuState(false);
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") setMenuState(false);
+    });
+  })();
+
   function readStorage(key, fallback) {
     try {
       const raw = window.localStorage.getItem(key);

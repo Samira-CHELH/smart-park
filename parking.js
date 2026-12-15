@@ -689,20 +689,41 @@ document.getElementById("toggleFavFilterBtn").addEventListener("click", () => {
 document.getElementById("liveModeBtn").addEventListener("click", toggleLiveMode);
 
 // Navigation links events
-document.getElementById("navLinks").addEventListener("click", (e) => {
-  const link = e.target.closest(".nav-link");
-  if (!link) return;
+(() => {
+  const burger = document.getElementById("burgerBtn") || document.getElementById("mobileMenuBtn");
+  const navLinks = document.getElementById("navLinks");
+  if (!burger || !navLinks) return;
 
-  const route = link.dataset.route;
-  if (route) {
-    setActiveNavPill(route);
-  }
-  document.getElementById("navLinks").classList.remove("open");
-});
+  const setMenuState = (open) => {
+    navLinks.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", String(open));
+  };
 
-document.getElementById("mobileMenuBtn").addEventListener("click", () => {
-  document.getElementById("navLinks").classList.toggle("open");
-});
+  burger.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = navLinks.classList.contains("open");
+    setMenuState(!isOpen);
+  });
+
+  navLinks.addEventListener("click", (e) => {
+    const link = e.target.closest(".nav-link");
+    if (link) {
+      const route = link.dataset.route;
+      if (route) {
+        setActiveNavPill(route);
+      }
+    }
+    if (e.target.closest("a") || link) setMenuState(false);
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".navbar-wrapper")) setMenuState(false);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setMenuState(false);
+  });
+})();
 
 document.getElementById("locateBtn").addEventListener("click", () => {
   locateNearestParking();
