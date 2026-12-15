@@ -38,6 +38,9 @@ h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:800}
   background:rgba(255,255,255,.62);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);
   border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 32px rgba(9,43,76,.12)}
 .nav-wrap.scrolled .nav{background:rgba(255,255,255,.88)}
+.brand{display:inline-flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-name{font-size:1.15rem;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1}
+.brand-name span{color:var(--ocean)}
 .brand img{
       width: 44px;
       height: 44px;

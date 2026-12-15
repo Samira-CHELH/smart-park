@@ -75,8 +75,27 @@ body {
 .nav-brand {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   text-decoration: none;
   flex-shrink: 0;
+}
+
+.nav-brand-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  line-height: 1;
+}
+
+.nav-brand-name span {
+  color: var(--primary);
+}
+
+@media (max-width: 640px) {
+  .nav-brand-name {
+    font-size: 1rem;
+  }
 }
 
 .nav-brand img {

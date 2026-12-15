@@ -72,8 +72,21 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .nav-brand {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   text-decoration: none;
   flex-shrink: 0;
+}
+
+.nav-brand-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0B1A30;
+  line-height: 1;
+}
+
+.nav-brand-name span {
+  color: #2563EB;
 }
 
 .nav-brand img {
@@ -137,6 +150,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   display: flex;
   align-items: center;
   gap: 14px;
+}
+
+@media (max-width: 640px) {
+  .nav-brand-name {
+    font-size: 1rem;
+  }
 }
 
 .lang-select-wrap {
