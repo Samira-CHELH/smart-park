@@ -276,10 +276,17 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   }
 
   .nav-actions {
+    display: flex;
+    align-items: center;
     gap: 8px;
   }
 
+  .lang-select-wrap {
+    order: 1;
+  }
+
   .burger {
+    order: 2;
     display: flex;
   }
 
