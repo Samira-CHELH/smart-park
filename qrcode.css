@@ -249,16 +249,40 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   justify-content: space-between;
   gap: 22px;
   overflow: hidden;
-  border: 1px solid rgba(255,255,255,.72);
+  border: 1px solid rgba(255, 255, 255, .72);
   border-radius: 23px;
   color: var(--white);
-  background: linear-gradient(112deg, var(--navy) 0%, #132D4E 68%, #174A91 100%);
-  box-shadow: 0 14px 36px rgba(11,26,48,.13);
+  background: url('parking-agadir.jpg') center 52% / cover no-repeat;
+  box-shadow: 0 14px 36px rgba(53, 86, 136, 0.345);
   isolation: isolate;
 }
-.welcome::before, .welcome::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
-.welcome::before { width: 320px; height: 320px; right: 70px; top: -210px; border: 48px solid rgba(83,151,255,.16); }
-.welcome::after { width: 240px; height: 240px; right: -75px; bottom: -185px; background: rgba(37,99,235,.26); }
+
+.welcome::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(
+    112deg,
+    rgba(15, 58, 101, 0.584) 0%,
+    rgba(19, 45, 78, 0.44) 60%,
+    rgba(23, 74, 145, 0.68) 100%
+  );
+  pointer-events: none;
+}
+
+.welcome::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 240px;
+  height: 240px;
+  right: -75px;
+  bottom: -185px;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, .26);
+  pointer-events: none;
+}
 .eyebrow { margin: 0 0 8px; color: var(--blue); font-size: 10px; font-weight: 850; letter-spacing: 1.3px; }
 .welcome .eyebrow { color: #91BFFF; }
 h1 { margin: 0; color: var(--white); font-size: clamp(27px, 4vw, 37px); letter-spacing: -.9px; line-height: 1.14; }
