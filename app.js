@@ -5,12 +5,12 @@
   const PROFILE_KEY = "smartpark_client_profile_v1";
   const MOVEMENT_KEY = "smartpark_client_movement_v1";
   const DEFAULT_PROFILE = {
-    id: "SP-0e2566ee-c3a",
-    fullName: "Ex:Amine EL Mansouri",
-    phone: "+21260000000",
-    vehicleType: "Voiture",
+    id: createId(),
+    fullName: "",
+    phone: "",
+    vehicleType: "",
     vehiclePlate: "",
-    updatedAt: new Date().toISOString()
+    updatedAt: ""
   };
 
   const el = {
@@ -31,6 +31,11 @@
     exit: document.getElementById("exitButton"),
     lastMovement: document.getElementById("lastMovement")
   };
+
+  [el.fullName, el.phone, el.vehicleType, el.vehiclePlate].forEach(field => {
+    if (!field) return;
+    field.setAttribute("autocomplete", "off");
+  });
 
   (() => {
     const burger = document.getElementById("burgerBtn");
@@ -134,7 +139,6 @@
 
   if (!profile || typeof profile !== "object") {
     profile = { ...DEFAULT_PROFILE };
-    writeStorage(PROFILE_KEY, profile);
   } else {
     // Keep compatibility with older locally saved client profiles.
     profile = {
@@ -143,6 +147,22 @@
       vehiclePlate: typeof profile.vehiclePlate === "string" ? profile.vehiclePlate : ""
     };
   }
+
+  // Remove example/placeholder values left by older versions of this page.
+  if (profile.fullName === "Ex:Amine EL Mansouri" || profile.fullName === DEFAULT_PROFILE.fullName) {
+    profile.fullName = "";
+  }
+  if (profile.phone === "+21260000000") {
+    profile.phone = "";
+  }
+  if (profile.vehicleType === "Voiture" && !String(profile.vehiclePlate || "").trim()) {
+    profile.vehicleType = "";
+  }
+
+  el.fullName.setAttribute("placeholder", "Ex. Amine El Mansouri");
+  el.phone.setAttribute("placeholder", "Ex. +212 600 000 000");
+  el.vehiclePlate.setAttribute("placeholder", "Ex. 1234-A-12");
+  el.form.setAttribute("autocomplete", "off");
 
   if (movement && movement.clientId !== profile.id) movement = null;
   isEditing = !isProfileComplete();
@@ -252,10 +272,10 @@
   }
 
   function renderProfile() {
-    el.fullName.value = profile.fullName || "";
-    el.phone.value = profile.phone || "";
-    el.vehicleType.value = profile.vehicleType || "";
-    el.vehiclePlate.value = profile.vehiclePlate || "";
+    el.fullName.value = isEditing ? "" : (profile.fullName || "");
+    el.phone.value = isEditing ? "" : (profile.phone || "");
+    el.vehicleType.value = isEditing ? "" : (profile.vehicleType || "");
+    el.vehiclePlate.value = isEditing ? "" : (profile.vehiclePlate || "");
     renderSummary();
     applyEditState();
     renderQrCode();
@@ -349,7 +369,44 @@
     if (canvas) {
       try { dataUrl = canvas.toDataURL("image/png"); } catch (error) { dataUrl = ""; }
     } else if (image?.src) {
-      dataUrl = image.src;
+      dataUrl = image.src;      function renderSummary() {
+        if (!profile) return;
+        el.summary.innerHTML = `
+          <h3>Informations du client</h3>
+          <p><strong>Téléphone :</strong> ••••••••</p>
+          <p><strong>Véhicule :</strong> ${escapeHtml(profile.vehicleType || "—")}</p>
+          <p><strong>Matricule :</strong> ${escapeHtml(profile.vehiclePlate || "À renseigner")}</p>
+          <p><strong>Identifiant :</strong> ${escapeHtml(profile.id)}</p>`;
+      }
+    
+      function renderProfile() {
+        el.fullName.value = "";
+        el.phone.value = "";
+        el.vehicleType.value = "";
+        el.vehiclePlate.value = "";
+        el.vehiclePlate.placeholder = "Ex. 1234-A-12";
+        renderSummary();
+        applyEditState();
+        renderQrCode();
+        renderMovement();
+      }      el.edit.addEventListener("click", () => {
+        if (isEditing) {
+          if (isProfileComplete()) {
+            isEditing = false;
+            renderProfile();
+            hideNotice();
+          }
+          return;
+        }
+    
+        isEditing = true;
+        el.fullName.value = "";
+        el.phone.value = "";
+        el.vehicleType.value = "";
+        el.vehiclePlate.value = "";
+        applyEditState();
+        el.fullName.focus();
+      });
     }
 
     if (!dataUrl) {
