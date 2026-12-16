@@ -6,8 +6,8 @@
   const MOVEMENT_KEY = "smartpark_client_movement_v1";
   const DEFAULT_PROFILE = {
     id: "SP-0e2566ee-c3a",
-    fullName: "EL HASSAN OUARARA",
-    phone: "0623335040",
+    fullName: "Ex:Amine EL Mansouri",
+    phone: "+21260000000",
     vehicleType: "Voiture",
     vehiclePlate: "",
     updatedAt: new Date().toISOString()
@@ -363,6 +363,24 @@
     document.body.appendChild(link);
     link.click();
     link.remove();
+
+    // Effacer automatiquement les données personnelles après le téléchargement du QR Code.
+    window.localStorage.removeItem(PROFILE_KEY);
+    window.localStorage.removeItem(MOVEMENT_KEY);
+
+    profile = {
+      id: createId(),
+      fullName: "",
+      phone: "",
+      vehicleType: "",
+      vehiclePlate: "",
+      updatedAt: ""
+    };
+    movement = null;
+    isEditing = true;
+    renderProfile();
+    el.fullName.focus();
+    showNotice("Le QR Code a été téléchargé et vos informations ont été effacées automatiquement.", "success");
   });
 
   renderProfile();
