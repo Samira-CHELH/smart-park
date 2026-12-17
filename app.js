@@ -224,12 +224,16 @@
     }
 
     el.qr.innerHTML = "";
-    // The QR contains only the client identifier and vehicle plate required for identification.
+    // Encode the complete saved profile so the admin page can display it without modifying any data.
     const qrPayload = JSON.stringify({
       application: "SmartPark",
       version: 1,
       clientId: profile.id,
-      vehiclePlate: profile.vehiclePlate
+      fullName: profile.fullName,
+      phone: profile.phone,
+      vehicleType: profile.vehicleType,
+      vehiclePlate: profile.vehiclePlate,
+      updatedAt: profile.updatedAt
     });
 
     try {
