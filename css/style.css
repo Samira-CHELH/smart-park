@@ -160,8 +160,28 @@ h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:800}
 .feat article:hover::after{width:100%}
 .feat svg{width:52px;height:52px;padding:13px;border-radius:16px;background:var(--light);color:var(--ocean);margin-bottom:18px;transition:.3s}
 .feat article:hover svg{background:var(--ocean);color:#fff;transform:rotate(-6deg)}
+
 .feat h3{font-size:1.1rem;margin-bottom:6px}
 .feat p{color:#51667c;font-size:.93rem}
+
+/* Responsive: single column for cards, feat, team-grid, f-grid */
+@media(max-width:640px){
+  .cards,.feat,.team-grid,.f-grid{grid-template-columns:1fr}
+}
+
+/* team */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.team-card{background:#fff;padding:30px 24px;border-radius:var(--r);box-shadow:var(--shadow);text-align:center;transition:.35s;border:1px solid rgba(9,43,76,.05)}
+.team-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+.profile-avatar{width:72px;height:72px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 8px 18px rgba(9,43,76,.14);overflow:hidden}
+.profile-avatar svg{width:46px;height:46px;transform:translateY(5px)}
+.av-samira{background:#0878D1}
+.av-meryem{background:#092B4C}
+.av-ikram{background:#0aa5c9}
+.av-hassan{background:#3b6ea5}
+.team-card h3{font-size:1.15rem;margin-bottom:6px}
+.team-card .role{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--light);color:var(--ocean);font-size:.78rem;font-weight:700;margin-bottom:10px}
+.team-card p{color:#51667c;font-size:.9rem}
 
 /* cta */
 .cta{position:relative;border-radius:32px;min-height:340px;padding:60px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,rgba(9,43,76,.95) 0%,rgba(8,120,209,.55) 55%,rgba(8,120,209,.05) 100%),url('../assets/images/cta-coastal-car.jpg') right 55%/cover;color:#fff;margin-bottom:90px}
@@ -200,7 +220,7 @@ h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:800}
 
 /* responsive */
 @media(max-width:1020px){
-  .cards,.feat{grid-template-columns:repeat(2,1fr)}
+  .cards,.feat,.team-grid{grid-template-columns:repeat(2,1fr)}
   .how-grid,.insights{grid-template-columns:1fr}
   .insights{padding:36px 28px}
   .f-grid{grid-template-columns:1fr 1fr}

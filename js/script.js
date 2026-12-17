@@ -96,7 +96,7 @@
   /* ---------- Scroll reveal ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
   function observeReveal(el) { el.classList.add('rv'); io.observe(el); }
-  $$('.head,.steps li,.phone,.insights,.feat article,.cta').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; observeReveal(el); });
+  $$('.head,.steps li,.phone,.insights,.feat article,.team-card,.cta').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; observeReveal(el); });
 
   /* ---------- Decorative QR (NOT a scannable code) ---------- */
   (function drawQR() {
